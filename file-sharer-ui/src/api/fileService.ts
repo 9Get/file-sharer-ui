@@ -1,0 +1,23 @@
+import apiClient from './axios';
+
+export interface FileData {
+  id: string;
+  originalFileName: string;
+  contentType: string;
+  fileSize: number;
+  uploadDate: string;
+}
+
+export const getFiles = () => apiClient.get<FileData[]>('/files');
+
+export const uploadFile = (formData: FormData) => 
+  apiClient.post('/files/upload', formData, {
+    headers: { 'Content-Type': 'multipart/form-data' },
+  });
+
+export const deleteFile = (fileId: string) => apiClient.delete(`/files/${fileId}`);
+
+export const createShareLink = (fileId: string) => 
+  apiClient.post<{ publicUrl: string }>(`/files/${fileId}/share`);
+
+export const revokeShareLink = (fileId: string) => apiClient.delete(`/files/${fileId}/share`);
