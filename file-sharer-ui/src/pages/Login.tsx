@@ -25,6 +25,7 @@ export default function Login() {
   const [email, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
+  const [rememberMe, setRememberMe] = useState(false);
   const [error, setError] = useState("");
 
   const setToken = useAuthStore((state) => state.setToken);
@@ -34,7 +35,7 @@ export default function Login() {
     e.preventDefault();
     setError("");
     try {
-      const response = await apiClient.post("/auth/login", { email, password });
+      const response = await apiClient.post("/auth/login", { email, password, rememberMe });
       setToken(response.data.token);
       navigate("/");
     } catch (err: any) {
@@ -111,6 +112,8 @@ export default function Login() {
             control={
               <Checkbox
                 size="small"
+                checked={rememberMe}
+                onChange={(e) => setRememberMe(e.target.checked)}
                 sx={{ color: "#cbd5e1", "&.Mui-checked": { color: "#3b82f6" } }}
               />
             }
