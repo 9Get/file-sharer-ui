@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuthStore } from "../store/authStore";
+import { useThemeStore } from "../store/themeStore";
 import apiClient from "../api/axios";
 
 import {
@@ -31,6 +32,8 @@ import ShareOutlinedIcon from "@mui/icons-material/ShareOutlined";
 import DownloadOutlinedIcon from "@mui/icons-material/DownloadOutlined";
 import LogoutIcon from "@mui/icons-material/Logout";
 import StorageIcon from "@mui/icons-material/Storage";
+import Brightness4Icon from "@mui/icons-material/Brightness4";
+import Brightness7Icon from "@mui/icons-material/Brightness7";
 
 interface FileData {
   id: string;
@@ -44,8 +47,12 @@ export default function Dashboard() {
   const [files, setFiles] = useState<FileData[]>([]);
   const [loading, setLoading] = useState(true);
   const [uploading, setUploading] = useState(false);
-  
-  const [snackbar, setSnackbar] = useState({ open: false, message: "", severity: "success" as "success" | "error" });
+
+  const [snackbar, setSnackbar] = useState({
+    open: false,
+    message: "",
+    severity: "success" as "success" | "error",
+  });
 
   const logout = useAuthStore((state) => state.logout);
   const navigate = useNavigate();
@@ -110,11 +117,13 @@ export default function Dashboard() {
 
   const handleDownload = async (id: string, fileName: string) => {
     try {
-      const response = await apiClient.get(`/files/${id}/download`, { responseType: 'blob' });
+      const response = await apiClient.get(`/files/${id}/download`, {
+        responseType: "blob",
+      });
       const url = window.URL.createObjectURL(new Blob([response.data]));
-      const link = document.createElement('a');
+      const link = document.createElement("a");
       link.href = url;
-      link.setAttribute('download', fileName);
+      link.setAttribute("download", fileName);
       document.body.appendChild(link);
       link.click();
       link.remove();
@@ -142,42 +151,102 @@ export default function Dashboard() {
 
   const totalStorageUsed = files.reduce((acc, file) => acc + file.fileSize, 0);
 
+  const mode = useThemeStore((state) => state.mode);
+  const toggleTheme = useThemeStore((state) => state.toggleTheme);
+
   return (
-    <Box sx={{ minHeight: "100vh", bgcolor: "#f8fafc", pb: 10 }}>
+    <Box sx={{ minHeight: "100vh", bgcolor: "background.default", pb: 10 }}>
       {/* Header */}
-      <Box sx={{ bgcolor: "#0f172a", color: "white", px: 4, py: 2, display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-        <Typography variant="h6" fontWeight="bold">FileShare Dashboard</Typography>
-        <Button color="inherit" onClick={handleLogout} startIcon={<LogoutIcon />}>
-          Logout
-        </Button>
+      <Box
+        sx={{
+          bgcolor: "custom.headerBg",
+          color: "custom.logoTextColor",
+          px: 4,
+          py: 2,
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "center",
+        }}
+      >
+        <Typography variant="h6" fontWeight="bold">
+          FileShare Dashboard
+        </Typography>
+
+        <Box sx={{ display: "flex", alignItems: "center", gap: 2 }}>
+          <IconButton onClick={toggleTheme} color="inherit">
+            {mode === "dark" ? <Brightness7Icon /> : <Brightness4Icon />}
+          </IconButton>
+          <Button
+            color="inherit"
+            onClick={handleLogout}
+            startIcon={<LogoutIcon />}
+          >
+            Logout
+          </Button>
+        </Box>
       </Box>
 
       <Box sx={{ maxWidth: 1200, mx: "auto", mt: 4, px: 3 }}>
-        
         {/* Statistics Row */}
         <Grid container spacing={3} sx={{ mb: 4 }}>
           <Grid item xs={12} sm={6} md={4}>
-            <Card sx={{ borderRadius: 3, boxShadow: "0 4px 6px -1px rgb(0 0 0 / 0.1)" }}>
-              <CardContent sx={{ display: "flex", alignItems: "center", gap: 2 }}>
-                <Box sx={{ p: 2, bgcolor: "#eff6ff", borderRadius: 2, color: "#3b82f6" }}>
+            <Card
+              sx={{
+                borderRadius: 3,
+                boxShadow: "0 4px 6px -1px rgb(0 0 0 / 0.1)",
+              }}
+            >
+              <CardContent
+                sx={{ display: "flex", alignItems: "center", gap: 2 }}
+              >
+                <Box
+                  sx={{
+                    p: 2,
+                    bgcolor: "custom.blueBg",
+                    borderRadius: 2,
+                    color: "custom.blueText",
+                  }}
+                >
                   <InsertDriveFileOutlinedIcon />
                 </Box>
                 <Box>
-                  <Typography variant="body2" color="text.secondary">Total Files</Typography>
-                  <Typography variant="h5" fontWeight="bold">{files.length}</Typography>
+                  <Typography variant="body2" color="text.secondary">
+                    Total Files
+                  </Typography>
+                  <Typography variant="h5" fontWeight="bold">
+                    {files.length}
+                  </Typography>
                 </Box>
               </CardContent>
             </Card>
           </Grid>
           <Grid item xs={12} sm={6} md={4}>
-            <Card sx={{ borderRadius: 3, boxShadow: "0 4px 6px -1px rgb(0 0 0 / 0.1)" }}>
-              <CardContent sx={{ display: "flex", alignItems: "center", gap: 2 }}>
-                <Box sx={{ p: 2, bgcolor: "#f0fdf4", borderRadius: 2, color: "#22c55e" }}>
+            <Card
+              sx={{
+                borderRadius: 3,
+                boxShadow: "0 4px 6px -1px rgb(0 0 0 / 0.1)",
+              }}
+            >
+              <CardContent
+                sx={{ display: "flex", alignItems: "center", gap: 2 }}
+              >
+                <Box
+                  sx={{
+                    p: 2,
+                    bgcolor: "custom.greenBg",
+                    borderRadius: 2,
+                    color: "custom.greenText",
+                  }}
+                >
                   <StorageIcon />
                 </Box>
                 <Box>
-                  <Typography variant="body2" color="text.secondary">Storage Used</Typography>
-                  <Typography variant="h5" fontWeight="bold">{formatBytes(totalStorageUsed)}</Typography>
+                  <Typography variant="body2" color="text.secondary">
+                    Storage Used
+                  </Typography>
+                  <Typography variant="h5" fontWeight="bold">
+                    {formatBytes(totalStorageUsed)}
+                  </Typography>
                 </Box>
               </CardContent>
             </Card>
@@ -191,14 +260,19 @@ export default function Dashboard() {
             borderRadius: 3,
             p: 6,
             textAlign: "center",
-            bgcolor: "white",
+            bgcolor: "custom.uploadZoneBg",
             mb: 4,
             transition: "all 0.2s",
-            "&:hover": { borderColor: "#3b82f6", bgcolor: "#f8fafc" },
+            "&:hover": {
+              borderColor: "#3b82f6",
+              bgcolor: "custom.uploadZoneHoverBg",
+            },
           }}
         >
-          <CloudUploadOutlinedIcon sx={{ fontSize: 48, color: "#94a3b8", mb: 2 }} />
-          <Typography variant="h6" color="#0f172a" gutterBottom>
+          <CloudUploadOutlinedIcon
+            sx={{ fontSize: 48, color: "#94a3b8", mb: 2 }}
+          />
+          <Typography variant="h6" color="text.primary" gutterBottom>
             Upload a new file
           </Typography>
           <Typography variant="body2" color="text.secondary" sx={{ mb: 3 }}>
@@ -214,26 +288,81 @@ export default function Dashboard() {
               py: 1.5,
               textTransform: "none",
               background: "linear-gradient(135deg, #3b82f6 0%, #2563eb 100%)",
+              color: "white",
             }}
           >
-            {uploading ? <CircularProgress size={24} color="inherit" /> : "Select File"}
+            {uploading ? (
+              <CircularProgress size={24} color="inherit" />
+            ) : (
+              "Select File"
+            )}
             <input type="file" hidden onChange={handleUpload} />
           </Button>
         </Box>
 
         {/* Files Table */}
-        <Typography variant="h6" fontWeight="bold" sx={{ mb: 2, color: "#0f172a" }}>
+        <Typography
+          variant="h6"
+          fontWeight="bold"
+          sx={{ mb: 2, color: "text.primary" }}
+        >
           Your Files
         </Typography>
-        
-        <TableContainer component={Paper} sx={{ borderRadius: 3, boxShadow: "0 4px 6px -1px rgb(0 0 0 / 0.1)" }}>
-          <Table sx={{ minWidth: 650 }}>
-            <TableHead sx={{ bgcolor: "#f8fafc" }}>
+
+        <TableContainer
+          component={Paper}
+          sx={{ borderRadius: 3, boxShadow: "0 4px 6px -1px rgb(0 0 0 / 0.1)" }}
+        >
+          <Table sx={{ minWidth: 650, tableLayout: "fixed" }}>
+            <colgroup>
+              <col style={{ width: "50%" }} />
+              <col style={{ width: "15%" }} />
+              <col style={{ width: "20%" }} />
+              <col style={{ width: "15%" }} />
+            </colgroup>
+
+            <TableHead sx={{ bgcolor: "custom.filesListHeadBg" }}>
               <TableRow>
-                <TableCell sx={{ fontWeight: "bold", color: "#64748b" }}>File Name</TableCell>
-                <TableCell sx={{ fontWeight: "bold", color: "#64748b" }}>Size</TableCell>
-                <TableCell sx={{ fontWeight: "bold", color: "#64748b" }}>Uploaded At</TableCell>
-                <TableCell sx={{ fontWeight: "bold", color: "#64748b", textAlign: "right" }}>Actions</TableCell>
+                <TableCell
+                  sx={{
+                    fontWeight: "bold",
+                    fontSize: "1rem",
+                    color: "custom.filesListHeadTextColor",
+                    textAlign: "center",
+                  }}
+                >
+                  File Name
+                </TableCell>
+                <TableCell
+                  sx={{
+                    fontWeight: "bold",
+                    fontSize: "1rem",
+                    color: "custom.filesListHeadTextColor",
+                    textAlign: "center",
+                  }}
+                >
+                  Size
+                </TableCell>
+                <TableCell
+                  sx={{
+                    fontWeight: "bold",
+                    fontSize: "1rem",
+                    color: "custom.filesListHeadTextColor",
+                    textAlign: "center",
+                  }}
+                >
+                  Uploaded At
+                </TableCell>
+                <TableCell
+                  sx={{
+                    fontWeight: "bold",
+                    fontSize: "1rem",
+                    color: "custom.filesListHeadTextColor",
+                    textAlign: "center",
+                  }}
+                >
+                  Actions
+                </TableCell>
               </TableRow>
             </TableHead>
             <TableBody>
@@ -245,31 +374,64 @@ export default function Dashboard() {
                 </TableRow>
               ) : files.length === 0 ? (
                 <TableRow>
-                  <TableCell colSpan={4} align="center" sx={{ py: 4, color: "#94a3b8" }}>
+                  <TableCell
+                    colSpan={4}
+                    align="center"
+                    sx={{ py: 4, color: "#94a3b8" }}
+                  >
                     No files uploaded yet.
                   </TableCell>
                 </TableRow>
               ) : (
                 files.map((file) => (
-                  <TableRow key={file.id} hover sx={{ "&:last-child td, &:last-child th": { border: 0 } }}>
-                    <TableCell component="th" scope="row" sx={{ color: "#0f172a", fontWeight: 500 }}>
+                  <TableRow
+                    key={file.id}
+                    hover
+                    sx={{ "&:last-child td, &:last-child th": { border: 0 } }}
+                  >
+                    <TableCell
+                      component="th"
+                      scope="row"
+                      sx={{
+                        color: "text.primary",
+                        fontWeight: 500,
+                        whiteSpace: "nowrap",
+                        overflow: "hidden",
+                        textOverflow: "ellipsis",
+                      }}
+                    >
                       {file.originalFileName}
                     </TableCell>
-                    <TableCell sx={{ color: "#64748b" }}>{formatBytes(file.fileSize)}</TableCell>
-                    <TableCell sx={{ color: "#64748b" }}>{new Date(file.uploadDate).toLocaleDateString()}</TableCell>
-                    <TableCell align="right">
+                    <TableCell sx={{ color: "#64748b", textAlign: "center" }}>
+                      {formatBytes(file.fileSize)}
+                    </TableCell>
+                    <TableCell sx={{ color: "#64748b", textAlign: "center" }}>
+                      {new Date(file.uploadDate).toLocaleDateString()}
+                    </TableCell>
+                    <TableCell align="center">
                       <Tooltip title="Download">
-                        <IconButton onClick={() => handleDownload(file.id, file.originalFileName)} sx={{ color: "#3b82f6" }}>
+                        <IconButton
+                          onClick={() =>
+                            handleDownload(file.id, file.originalFileName)
+                          }
+                          sx={{ color: "#3b82f6" }}
+                        >
                           <DownloadOutlinedIcon />
                         </IconButton>
                       </Tooltip>
                       <Tooltip title="Share Public Link">
-                        <IconButton onClick={() => handleShare(file.id)} sx={{ color: "#10b981" }}>
+                        <IconButton
+                          onClick={() => handleShare(file.id)}
+                          sx={{ color: "#10b981" }}
+                        >
                           <ShareOutlinedIcon />
                         </IconButton>
                       </Tooltip>
                       <Tooltip title="Delete">
-                        <IconButton onClick={() => handleDelete(file.id)} sx={{ color: "#ef4444" }}>
+                        <IconButton
+                          onClick={() => handleDelete(file.id)}
+                          sx={{ color: "#ef4444" }}
+                        >
                           <DeleteOutlineIcon />
                         </IconButton>
                       </Tooltip>
@@ -283,11 +445,20 @@ export default function Dashboard() {
       </Box>
 
       {/* Snackbar for Notifications */}
-      <Snackbar open={snackbar.open} autoHideDuration={4000} onClose={() => setSnackbar({ ...snackbar, open: false })} anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }}>
-        <Alert onClose={() => setSnackbar({ ...snackbar, open: false })} severity={snackbar.severity} sx={{ width: '100%' }}>
+      <Snackbar
+        open={snackbar.open}
+        autoHideDuration={4000}
+        onClose={() => setSnackbar({ ...snackbar, open: false })}
+        anchorOrigin={{ vertical: "bottom", horizontal: "right" }}
+      >
+        <Alert
+          onClose={() => setSnackbar({ ...snackbar, open: false })}
+          severity={snackbar.severity}
+          sx={{ width: "100%" }}
+        >
           {snackbar.message}
         </Alert>
       </Snackbar>
     </Box>
   );
-};
+}
