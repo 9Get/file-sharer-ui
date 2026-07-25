@@ -62,13 +62,13 @@ function App() {
             blueText: mode === "light" ? "#3b82f6" : "#60a5fa",
             greenBg: mode === "light" ? "#f0fdf4" : "#064e3b",
             greenText: mode === "light" ? "#22c55e" : "#4ade80",
-            
+
             headerBg: mode === "light" ? "#dedede" : "#141A24",
             logoTextColor: mode === "light" ? "#64748b" : "#ffffff",
 
             uploadZoneBg: mode === "light" ? "#ffffff" : "#1e293b",
             uploadZoneHoverBg: mode === "light" ? "#f8fafc" : "#334155",
-            
+
             filesListHeadBg: mode === "light" ? "#dedede" : "#1F2735",
             filesListHeadTextColor: mode === "light" ? "#64748b" : "#ffffff",
           },
@@ -86,13 +86,33 @@ function App() {
     [mode],
   );
 
+  const lightTheme = useMemo(
+    () => createTheme({ palette: { mode: "light" } }),
+    [],
+  );
+
   return (
     <ThemeProvider theme={theme}>
       <BrowserRouter>
         <Routes>
           {/* Public routes */}
-          <Route path="/login" element={<Login />} />
-          <Route path="/register" element={<Register />} />
+          <Route
+            path="/login"
+            element={
+              <ThemeProvider theme={lightTheme}>
+                <Login />
+              </ThemeProvider>
+            }
+          />
+          <Route
+            path="/register"
+            element={
+              <ThemeProvider theme={lightTheme}>
+                <Register />
+              </ThemeProvider>
+            }
+          />
+
           <Route path="/forgot-password" element={<ForgotPassword />} />
           <Route path="/reset-password" element={<ResetPassword />} />
 
