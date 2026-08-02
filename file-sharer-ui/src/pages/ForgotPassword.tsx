@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { Box, Typography, TextField, Button, Alert } from "@mui/material";
 import apiClient from "../api/axios";
-import AuthLayout from "../components/AuthLayout";
-import AuthInput from "../components/AuthInput";
+import AuthLayout from "../components/auth/AuthLayout";
+import AuthInput from "../components/auth/AuthInput";
 import MailOutlineIcon from "@mui/icons-material/MailOutline";
 
 export default function ForgotPassword() {

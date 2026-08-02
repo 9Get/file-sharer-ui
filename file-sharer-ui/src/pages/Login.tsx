@@ -17,9 +17,9 @@ import VisibilityOffOutlinedIcon from "@mui/icons-material/VisibilityOffOutlined
 import VisibilityOutlinedIcon from "@mui/icons-material/VisibilityOutlined";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 
-import AuthLayout from "../components/AuthLayout";
-import AuthInput from "../components/AuthInput";
-import SocialAuth from "../components/SocialAuth";
+import AuthLayout from "../components/auth/AuthLayout";
+import AuthInput from "../components/auth/AuthInput";
+import SocialAuth from "../components/auth/SocialAuth";
 
 export default function Login() {
   const [email, setUsername] = useState("");

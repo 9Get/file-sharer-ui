@@ -1,8 +1,8 @@
 import { Box, Typography } from "@mui/material";
-import { Sidebar } from "../components/Sidebar";
-import { DashboardHeader } from "../components/DashboardHeader";
-import { StorageCard } from "../components/StorageСard";
-import { RecentActivity } from "../components/RecentActivityCard";
+import { Sidebar } from "../components/dashboard/Sidebar";
+import { DashboardHeader } from "../components/dashboard/DashboardHeader";
+import { StorageCard } from "../components/dashboard/StorageСard";
+import { RecentActivity } from "../components/dashboard/RecentActivityCard";
 import { MainDriveView } from "../components/dashboard/MainDriveView";
 import { useFiles } from "../hooks/useFiles";
 

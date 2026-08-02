@@ -5,7 +5,7 @@ import Login from "./pages/Login";
 import Register from "./pages/Register";
 import ForgotPassword from "./pages/ForgotPassword";
 import ResetPassword from "./pages/ResetPassword";
-import { ProtectedRoute } from "./components/ProtectedRoute";
+import { ProtectedRoute } from "./components/common/ProtectedRoute";
 import { useThemeStore } from "./store/themeStore";
 import { DashboardNew } from "./pages/DashboardNew";
 import { CssBaseline } from "@mui/material";

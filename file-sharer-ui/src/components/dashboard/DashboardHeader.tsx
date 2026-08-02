@@ -12,7 +12,7 @@ import GridViewIcon from "@mui/icons-material/GridView";
 import Brightness4Icon from '@mui/icons-material/Brightness4'; 
 import Brightness7Icon from '@mui/icons-material/Brightness7'; 
 
-import { useThemeStore } from "../store/themeStore";
+import { useThemeStore } from "../../store/themeStore";
 
 export const DashboardHeader = () => {
   const mode = useThemeStore((state) => state.mode);

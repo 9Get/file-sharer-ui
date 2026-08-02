@@ -2,8 +2,8 @@ import { useState } from "react";
 import { useSearchParams, useNavigate } from "react-router-dom";
 import { Box, Typography, Button, Alert } from "@mui/material";
 import apiClient from "../api/axios";
-import AuthLayout from "../components/AuthLayout";
-import AuthInput from "../components/AuthInput";
+import AuthLayout from "../components/auth/AuthLayout";
+import AuthInput from "../components/auth/AuthInput";
 import LockOutlinedIcon from "@mui/icons-material/LockOutlined";
 
 export default function ResetPassword() {
