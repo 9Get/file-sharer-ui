@@ -3,17 +3,30 @@ import { persist } from "zustand/middleware";
 
 interface ThemeState {
   mode: "light" | "dark";
-  toggleMode: () => void;
+  toggleTheme: () => void;
 }
 
 export const useThemeStore = create<ThemeState>()(
   persist(
     (set) => ({
-      mode: 'light',
-      toggleTheme: () =>
-        set((state) => ({ mode: state.mode === "light" ? "dark" : "light" })),
+      mode: "light",
+
+      toggleTheme: () => {
+        document.body.classList.add("theme-switching");
+
+        set((state) => ({
+          mode: state.mode === "light" ? "dark" : "light",
+        }));
+
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            document.body.classList.remove("theme-switching");
+          });
+        });
+      },
     }),
-    { name: "theme-storage" },
+    {
+      name: "theme-storage",
+    },
   ),
 );
-
