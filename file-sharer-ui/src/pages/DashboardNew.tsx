@@ -7,7 +7,7 @@ import { MainDriveView } from "../components/dashboard/MainDriveView";
 import { useFiles } from "../hooks/useFiles";
 
 export const DashboardNew = () => {
-  const { files, loading, uploading, upload, remove } = useFiles();
+  const { files, loading, uploading, upload, remove, searchQuery, setSearchQuery } = useFiles();
 
   return (
     <Box
@@ -34,7 +34,7 @@ export const DashboardNew = () => {
           minWidth: 0,
         }}
       >
-        <DashboardHeader />
+        <DashboardHeader searchQuery={searchQuery} setSearchQuery={setSearchQuery} />
 
         <Box
           sx={{
