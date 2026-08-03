@@ -6,6 +6,7 @@ import {
   ListItemIcon,
   ListItemText,
   Button,
+  CircularProgress,
 } from "@mui/material";
 import CloudIcon from "@mui/icons-material/Cloud";
 import FolderIcon from "@mui/icons-material/Folder";
@@ -24,7 +25,12 @@ const menuItems = [
   { text: "Trash", icon: <DeleteIcon />, path: "/trash" },
 ];
 
-export const Sidebar = () => {
+interface SidebarProps {
+  onUpload: (e: React.ChangeEvent<HTMLInputElement>) => void;
+  uploading: boolean;
+}
+
+export const Sidebar = ({ onUpload, uploading }: SidebarProps) => {
   return (
     <Box
       sx={{
@@ -53,12 +59,20 @@ export const Sidebar = () => {
 
       <Button
         variant="contained"
-        startIcon={<AddIcon />}
+        component="label"
+        disabled={uploading}
+        startIcon={
+          uploading ? (
+            <CircularProgress size={20} color="inherit" />
+          ) : (
+            <AddIcon />
+          )
+        }
         sx={{
           bgcolor: "#3b82f6",
           borderRadius: 3,
           py: 1.5,
-          mb: 2,
+          mb: 4,
           textTransform: "none",
           fontWeight: 700,
           fontSize: 16,
@@ -66,7 +80,8 @@ export const Sidebar = () => {
           "&:hover": { bgcolor: "#2563eb" },
         }}
       >
-        New upload
+        {uploading ? "Uploading..." : "New upload"}
+        <input type="file" hidden onChange={onUpload} />
       </Button>
 
       <List>

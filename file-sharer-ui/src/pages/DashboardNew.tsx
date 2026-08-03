@@ -18,7 +18,13 @@ export const DashboardNew = () => {
         overflow: "hidden",
       }}
     >
-      <Sidebar />
+      <Sidebar
+        onUpload={(e) => {
+          const file = e.target.files?.[0];
+          if (file) upload(file);
+        }}
+        uploading={uploading}
+      />
 
       <Box
         sx={{
