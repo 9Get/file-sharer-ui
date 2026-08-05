@@ -119,7 +119,7 @@ export const StorageCard = () => {
           bgcolor: "custom.mainDrive.upgradeButtonBg",
 
           transition:
-            "background-color .2s ease-in-out, transform .2s ease-in-out, box-shadow .2s ease-in-out",
+  "transform .2s ease-in-out, box-shadow .2s ease-in-out",
 
           "&:hover": {
             bgcolor: "custom.mainDrive.upgradeButtonHoverBg",

@@ -21,19 +21,7 @@ interface DashboardHeaderProps {
 
 export const DashboardHeader = ({ searchQuery, setSearchQuery }: DashboardHeaderProps) => {
   const mode = useThemeStore((state) => state.mode);
-  const toggleThemeStore = useThemeStore((state) => state.toggleTheme);
-
-  const toggleTheme = () => {
-    document.body.classList.add("theme-switching");
-
-    toggleThemeStore();
-
-    requestAnimationFrame(() => {
-      requestAnimationFrame(() => {
-        document.body.classList.remove("theme-switching");
-      });
-    });
-  };
+  const toggleTheme = useThemeStore((state) => state.toggleTheme);
 
   return (
     <Box

@@ -156,14 +156,6 @@ function App() {
           },
         },
         components: {
-          MuiCssBaseline: {
-            styleOverrides: {
-              ".theme-switching *, .theme-switching *::before, .theme-switching *::after":
-                {
-                  transition: "none !important",
-                },
-            },
-          },
           MuiCard: {
             styleOverrides: {
               root: {

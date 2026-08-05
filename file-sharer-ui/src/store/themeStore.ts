@@ -11,19 +11,10 @@ export const useThemeStore = create<ThemeState>()(
     (set) => ({
       mode: "light",
 
-      toggleTheme: () => {
-        document.body.classList.add("theme-switching");
-
+      toggleTheme: () =>
         set((state) => ({
           mode: state.mode === "light" ? "dark" : "light",
-        }));
-
-        requestAnimationFrame(() => {
-          requestAnimationFrame(() => {
-            document.body.classList.remove("theme-switching");
-          });
-        });
-      },
+        })),
     }),
     {
       name: "theme-storage",
