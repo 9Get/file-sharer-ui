@@ -69,10 +69,7 @@ export const MainDriveView = ({
       </Box>
 
       <UploadZone
-        onUpload={(e) => {
-          const file = e.target.files?.[0];
-          if (file) onUpload(file);
-        }}
+        onUpload={(file) => onUpload(file)}
         uploading={uploading}
       />
 
