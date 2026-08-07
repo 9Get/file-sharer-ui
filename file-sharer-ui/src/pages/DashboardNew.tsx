@@ -5,9 +5,12 @@ import { StorageCard } from "../components/dashboard/StorageСard";
 import { RecentActivity } from "../components/dashboard/RecentActivityCard";
 import { MainDriveView } from "../components/dashboard/MainDriveView";
 import { useFiles } from "../hooks/useFiles";
+import { getCurrentUsername } from "../utils/authUtils";
 
 export const DashboardNew = () => {
   const { files, loading, uploading, upload, remove, searchQuery, setSearchQuery } = useFiles();
+  
+  const username = getCurrentUsername();
 
   return (
     <Box
@@ -34,7 +37,7 @@ export const DashboardNew = () => {
           minWidth: 0,
         }}
       >
-        <DashboardHeader searchQuery={searchQuery} setSearchQuery={setSearchQuery} />
+        <DashboardHeader searchQuery={searchQuery} setSearchQuery={setSearchQuery} username={username} />
 
         <Box
           sx={{
