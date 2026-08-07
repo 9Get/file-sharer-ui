@@ -1,9 +1,10 @@
 import { Box, Typography } from "@mui/material";
 import { UploadZone } from "./UploadZone";
 import { FileTable } from "./FileTable";
+import type { FileData } from "../../api/fileService";
 
 interface MainDriveViewProps {
-  files: any[];
+  files: FileData[];
   loading: boolean;
   uploading: boolean;
   onUpload: (file: File) => void;
@@ -17,6 +18,30 @@ export const MainDriveView = ({
   onUpload,
   onDelete,
 }: MainDriveViewProps) => {
+  const totalFiles = files.length;
+
+  const sharedFilesCount = files.filter((file) => file.isPublic).length;
+
+  const oneWeekAgo = new Date();
+  oneWeekAgo.setDate(oneWeekAgo.getDate() - 7);
+  const filesUploadedThisWeek = files.filter(
+    (file) => new Date(file.uploadDate) >= oneWeekAgo,
+  ).length;
+
+  const stats = [
+    {
+      label: "FILES",
+      val: totalFiles.toString(),
+      sub: `+${filesUploadedThisWeek} this week`,
+      color: "#3b82f6",
+    },
+    {
+      label: "SHARED",
+      val: sharedFilesCount.toString(),
+      sub: `${sharedFilesCount} active`,
+      color: "#64748b",
+    },
+  ];
   return (
     <Box sx={{ flex: 1 }}>
       <Box
@@ -28,7 +53,10 @@ export const MainDriveView = ({
         }}
       >
         <Box>
-          <Typography variant="h4" sx={{ color: "text.primary", fontWeight: "bold" }}>
+          <Typography
+            variant="h4"
+            sx={{ color: "text.primary", fontWeight: "bold" }}
+          >
             My Drive
           </Typography>
           <Typography variant="body1" sx={{ color: "#64748b" }}>
@@ -37,17 +65,15 @@ export const MainDriveView = ({
         </Box>
 
         <Box sx={{ display: "flex", gap: 2 }}>
-          {[
-            { label: "FILES", val: "8", sub: "+2 this week", color: "#3b82f6" },
-            { label: "SHARED", val: "18", sub: "3 pending", color: "#64748b" },
-          ].map((item) => (
+          {stats.map((item) => (
             <Box
               key={item.label}
               sx={{
                 bgcolor: "custom.mainDrive.infoCardBg",
                 p: 2,
                 borderRadius: 3,
-                border: (theme) => `1px solid ${theme.palette.custom.mainDrive.infoCardBorder}`,
+                border: (theme) =>
+                  `1px solid ${theme.palette.custom.mainDrive.infoCardBorder}`,
                 width: 120,
               }}
             >
@@ -68,10 +94,7 @@ export const MainDriveView = ({
         </Box>
       </Box>
 
-      <UploadZone
-        onUpload={(file) => onUpload(file)}
-        uploading={uploading}
-      />
+      <UploadZone onUpload={(file) => onUpload(file)} uploading={uploading} />
 
       <FileTable
         files={files}
@@ -79,9 +102,16 @@ export const MainDriveView = ({
         onDownload={() => {}}
         onShare={() => {}}
         onDelete={onDelete}
-        formatBytes={(b) => `${b} B`}
+        formatBytes={(bytes) => {
+          if (bytes === 0) return "0 Bytes";
+          const k = 1024;
+          const sizes = ["Bytes", "KB", "MB", "GB"];
+          const i = Math.floor(Math.log(bytes) / Math.log(k));
+          return (
+            parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + " " + sizes[i]
+          );
+        }}
       />
-      
     </Box>
   );
 };

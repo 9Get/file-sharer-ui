@@ -6,6 +6,7 @@ export interface FileData {
   contentType: string;
   fileSize: number;
   uploadDate: string;
+  isPublic?: boolean;
 }
 
 export const getFiles = () => apiClient.get<FileData[]>('/files');
