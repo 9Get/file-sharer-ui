@@ -41,6 +41,39 @@ export const useFiles = () => {
     setFiles((prev) => prev.filter((f) => f.id !== id));
   };
 
+  const download = async (id: string, fileName: string) => {
+    try {
+      const response = await fileService.downloadFile(id);
+      const url = window.URL.createObjectURL(new Blob([response.data]));
+      const link = document.createElement("a");
+      link.href = url;
+      link.setAttribute("download", fileName);
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+    } catch (error) {
+      console.error("Download failed", error);
+    }
+  };
+
+  const share = async (id: string) => {
+    try {
+      const response = await fileService.createShareLink(id);
+      navigator.clipboard.writeText(response.data.publicUrl);
+      alert("Public link copied to clipboard!");
+    } catch (error) {
+      console.error("Failed to generate link", error);
+    }
+  };
+
+  const formatBytes = (bytes: number) => {
+    if (bytes === 0) return "0 Bytes";
+    const k = 1024;
+    const sizes = ["Bytes", "KB", "MB", "GB"];
+    const i = Math.floor(Math.log(bytes) / Math.log(k));
+    return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + " " + sizes[i];
+  };
+
   const filteredFiles = files
     .filter((file) =>
       file.originalFileName
@@ -73,5 +106,8 @@ export const useFiles = () => {
     fetchFiles,
     searchQuery,
     setSearchQuery,
+    download,
+    share,
+    formatBytes,
   };
 };

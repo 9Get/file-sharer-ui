@@ -22,3 +22,6 @@ export const createShareLink = (fileId: string) =>
   apiClient.post<{ publicUrl: string }>(`/files/${fileId}/share`);
 
 export const revokeShareLink = (fileId: string) => apiClient.delete(`/files/${fileId}/share`);
+
+export const downloadFile = (fileId: string) => 
+  apiClient.get(`/files/${fileId}/download`, { responseType: 'blob' });

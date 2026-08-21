@@ -9,6 +9,9 @@ interface MainDriveViewProps {
   uploading: boolean;
   onUpload: (file: File) => void;
   onDelete: (id: string) => void;
+  onDownload: (id: string, name: string) => void;
+  onShare: (id: string) => void;
+  formatBytes: (bytes: number) => string;
 }
 
 export const MainDriveView = ({
@@ -17,6 +20,9 @@ export const MainDriveView = ({
   uploading,
   onUpload,
   onDelete,
+  onDownload,
+  onShare,
+  formatBytes,
 }: MainDriveViewProps) => {
   const totalFiles = files.length;
 
@@ -42,6 +48,7 @@ export const MainDriveView = ({
       color: "#64748b",
     },
   ];
+
   return (
     <Box sx={{ flex: 1 }}>
       <Box
@@ -99,18 +106,10 @@ export const MainDriveView = ({
       <FileTable
         files={files}
         loading={loading}
-        onDownload={() => {}}
-        onShare={() => {}}
+        onDownload={onDownload}
+        onShare={onShare}
         onDelete={onDelete}
-        formatBytes={(bytes) => {
-          if (bytes === 0) return "0 Bytes";
-          const k = 1024;
-          const sizes = ["Bytes", "KB", "MB", "GB"];
-          const i = Math.floor(Math.log(bytes) / Math.log(k));
-          return (
-            parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + " " + sizes[i]
-          );
-        }}
+        formatBytes={formatBytes}
       />
     </Box>
   );

@@ -8,8 +8,19 @@ import { useFiles } from "../hooks/useFiles";
 import { getCurrentUsername } from "../utils/authUtils";
 
 export const DashboardNew = () => {
-  const { files, loading, uploading, upload, remove, searchQuery, setSearchQuery } = useFiles();
-  
+  const {
+    files,
+    loading,
+    uploading,
+    upload,
+    remove,
+    searchQuery,
+    setSearchQuery,
+    download,
+    share,
+    formatBytes,
+  } = useFiles();
+
   const username = getCurrentUsername();
 
   return (
@@ -37,7 +48,11 @@ export const DashboardNew = () => {
           minWidth: 0,
         }}
       >
-        <DashboardHeader searchQuery={searchQuery} setSearchQuery={setSearchQuery} username={username} />
+        <DashboardHeader
+          searchQuery={searchQuery}
+          setSearchQuery={setSearchQuery}
+          username={username}
+        />
 
         <Box
           sx={{
@@ -76,6 +91,9 @@ export const DashboardNew = () => {
                 uploading={uploading}
                 onUpload={upload}
                 onDelete={remove}
+                onDownload={download}
+                onShare={share}
+                formatBytes={formatBytes}
               />
             </Box>
 
