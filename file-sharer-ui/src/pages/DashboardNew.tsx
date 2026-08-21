@@ -5,9 +5,23 @@ import { StorageCard } from "../components/dashboard/StorageСard";
 import { RecentActivity } from "../components/dashboard/RecentActivityCard";
 import { MainDriveView } from "../components/dashboard/MainDriveView";
 import { useFiles } from "../hooks/useFiles";
+import { getCurrentUsername } from "../utils/authUtils";
 
 export const DashboardNew = () => {
-  const { files, loading, uploading, upload, remove } = useFiles();
+  const {
+    files,
+    loading,
+    uploading,
+    upload,
+    remove,
+    searchQuery,
+    setSearchQuery,
+    download,
+    share,
+    formatBytes,
+  } = useFiles();
+
+  const username = getCurrentUsername();
 
   return (
     <Box
@@ -18,7 +32,13 @@ export const DashboardNew = () => {
         overflow: "hidden",
       }}
     >
-      <Sidebar />
+      <Sidebar
+        onUpload={(e) => {
+          const file = e.target.files?.[0];
+          if (file) upload(file);
+        }}
+        uploading={uploading}
+      />
 
       <Box
         sx={{
@@ -28,7 +48,11 @@ export const DashboardNew = () => {
           minWidth: 0,
         }}
       >
-        <DashboardHeader />
+        <DashboardHeader
+          searchQuery={searchQuery}
+          setSearchQuery={setSearchQuery}
+          username={username}
+        />
 
         <Box
           sx={{
@@ -67,6 +91,9 @@ export const DashboardNew = () => {
                 uploading={uploading}
                 onUpload={upload}
                 onDelete={remove}
+                onDownload={download}
+                onShare={share}
+                formatBytes={formatBytes}
               />
             </Box>
 

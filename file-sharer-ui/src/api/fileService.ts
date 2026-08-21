@@ -6,6 +6,7 @@ export interface FileData {
   contentType: string;
   fileSize: number;
   uploadDate: string;
+  isPublic?: boolean;
 }
 
 export const getFiles = () => apiClient.get<FileData[]>('/files');
@@ -21,3 +22,6 @@ export const createShareLink = (fileId: string) =>
   apiClient.post<{ publicUrl: string }>(`/files/${fileId}/share`);
 
 export const revokeShareLink = (fileId: string) => apiClient.delete(`/files/${fileId}/share`);
+
+export const downloadFile = (fileId: string) => 
+  apiClient.get(`/files/${fileId}/download`, { responseType: 'blob' });

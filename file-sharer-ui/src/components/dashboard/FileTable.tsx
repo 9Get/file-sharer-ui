@@ -2,9 +2,10 @@ import { Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Paper
 import DeleteOutlineIcon from "@mui/icons-material/DeleteOutline";
 import ShareOutlinedIcon from "@mui/icons-material/ShareOutlined";
 import DownloadOutlinedIcon from "@mui/icons-material/DownloadOutlined";
+import type { FileData } from "../../api/fileService";
 
 interface FileTableProps {
-  files: any[];
+  files: FileData[];
   loading: boolean;
   onDownload: (id: string, name: string) => void;
   onShare: (id: string) => void;
