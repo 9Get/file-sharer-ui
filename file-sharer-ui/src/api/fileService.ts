@@ -25,3 +25,9 @@ export const revokeShareLink = (fileId: string) => apiClient.delete(`/files/${fi
 
 export const downloadFile = (fileId: string) => 
   apiClient.get(`/files/${fileId}/download`, { responseType: 'blob' });
+
+export const getTrashFiles = () => apiClient.get<FileData[]>('/files/trash');
+
+export const restoreFile = (fileId: string) => apiClient.post(`/files/${fileId}/restore`);
+
+export const permanentDeleteFile = (fileId: string) => apiClient.delete(`/files/${fileId}/permanent`);
