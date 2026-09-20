@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import * as fileService from "../api/fileService";
 import type { FileData } from "../api/fileService";
+import { filterAndSortFiles } from "../utils/filterFiles";
 
 export const useFiles = () => {
   const [files, setFiles] = useState<FileData[]>([]);
@@ -74,27 +75,7 @@ export const useFiles = () => {
     return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + " " + sizes[i];
   };
 
-  const filteredFiles = files
-    .filter((file) =>
-      file.originalFileName
-        .toLowerCase()
-        .includes(searchQuery.toLowerCase().trim()),
-    )
-    .sort((a, b) => {
-      const query = searchQuery.toLowerCase().trim();
-      if (!query) return 0;
-
-      const nameA = a.originalFileName.toLowerCase();
-      const nameB = b.originalFileName.toLowerCase();
-
-      const startsWithA = nameA.startsWith(query);
-      const startsWithB = nameB.startsWith(query);
-
-      if (startsWithA && !startsWithB) return -1;
-      if (!startsWithA && startsWithB) return 1;
-
-      return nameA.localeCompare(nameB);
-    });
+  const filteredFiles = filterAndSortFiles(files, searchQuery);
 
   return {
     files: filteredFiles,

@@ -9,6 +9,7 @@ import { ProtectedRoute } from "./components/common/ProtectedRoute";
 import { useThemeStore } from "./store/themeStore";
 import { DashboardNew } from "./pages/DashboardNew";
 import { CssBaseline } from "@mui/material";
+import { Trash } from "./pages/Trash";
 
 declare module "@mui/material/styles" {
   interface Palette {
@@ -42,6 +43,14 @@ declare module "@mui/material/styles" {
         fileListHeadTextColor: string;
         upgradeButtonBg: string;
         upgradeButtonHoverBg: string;
+      };
+      trashPage: {
+        bg: string;
+        trashEmptyBg: string;
+        trashEmptyBorder: string;
+        iconBg: string;
+        itemBg: string;
+        itemBorder: string;
       };
       globalBorderColor: string;
       blueBg: string;
@@ -82,6 +91,14 @@ declare module "@mui/material/styles" {
         filesListHeadTextColor?: string;
         upgradeButtonBg?: string;
         upgradeButtonHoverBg?: string;
+      };
+      trashPage: {
+        bg?: string;
+        trashEmptyBg?: string;
+        trashEmptyBorder?: string;
+        iconBg?: string;
+        itemBg?: string;
+        itemBorder?: string;
       };
       globalBorderColor: string;
       blueBg: string;
@@ -146,7 +163,15 @@ function App() {
               upgradeButtonBg: mode === "light" ? "#EEF3FD" : "#1E293B",
               upgradeButtonHoverBg: mode === "light" ? "#D5DFF1" : "#263244",
             },
+            trashPage: {
+              bg: mode === "light" ? "#F0F4F9" : "#0D1117",
+              trashEmptyBg: mode === "light" ? "#EDF1F6" : "#12161C",
+              trashEmptyBorder: mode === "light" ? "#CED2D6" : "#12161C",
+              iconBg: mode === "light" ? "#DDE6F5" : "#12161C",
 
+              itemBg: mode === "light" ? "#FFFFFF" : "#161B22",
+              itemBorder: mode === "light" ? "#EDEDED" : "#1E293B",
+            },
             globalBorderColor: mode === "light" ? "#EDEDED" : "#262B32",
 
             blueBg: mode === "light" ? "#eff6ff" : "#1e3a8a",
@@ -202,6 +227,7 @@ function App() {
           {/* Protected routes */}
           <Route element={<ProtectedRoute />}>
             <Route path="/" element={<DashboardNew />} />
+            <Route path="/trash" element={<Trash />} />
           </Route>
         </Routes>
       </BrowserRouter>
